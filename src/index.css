@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --app: #080d1a;
+  --sidebar: #0d1424;
+  --card: #111c30;
+  --elevated: #172540;
+  --line: #1f2d49;
+  --fg: #e7ebf6;
+  --muted: #94a1bf;
+  --subtle: #5f6f93;
+  color-scheme: dark;
+}
+
+html.light {
+  --app: #f3f5fb;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --elevated: #eef1f8;
+  --line: #e0e5f0;
+  --fg: #0f172a;
+  --muted: #4b5877;
+  --subtle: #8692ad;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-app: var(--app);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent: #22d3ee;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.35);
+}
+
+.bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.12) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--elevated) 25%, var(--line) 50%, var(--elevated) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-label-background-color: var(--card);
+  --xy-edge-label-color: var(--fg);
+}
+
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border-bottom: 1px solid var(--line) !important;
+  fill: var(--fg) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--elevated) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__minimap {
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.react-flow__handle {
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+}
+
+.react-flow__node {
+  transition: opacity 0.2s ease;
+}
+
+.react-flow__edge-path {
+  transition: opacity 0.2s ease, stroke 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .react-flow__minimap {
+    display: none;
+  }
+}
