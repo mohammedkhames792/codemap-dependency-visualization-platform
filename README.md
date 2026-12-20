@@ -25,9 +25,9 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 
 ---
 
-## Live Demo
+### Live Demo
 
-- **Live Preview:** [https://رابط_اللايف_ديمو_هنا.vercel.app](https://رابط_اللايف_ديمو_هنا.vercel.app)
+- **Live Preview:** [https://codemap-dependency-visualization-pl.vercel.app/](https://codemap-dependency-visualization-pl.vercel.app/)
 - **GitHub Repository:** [https://github.com/mohammedkhames792/codemap-dependency-visualizer](https://github.com/mohammedkhames792/codemap-dependency-visualizer)
 - **Demo Access:** Use the built-in **Demo Account** option on the Login screen to explore preloaded sample codebases immediately without manual sign-up.
 
@@ -35,16 +35,17 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 
 ## Screenshots & Preview
 
-> Replace the image paths below once you add screenshots of your application (for example, inside `public/screenshots/`).
-
-| Interactive Dependency Graph | Architecture Overview Dashboard |
+| Dashboard (Dark Mode) | Dashboard (Light Mode) |
 | :---: | :---: |
-| ![Dependency Graph](./public/screenshots/dependency-graph.png) | ![Architecture Overview](./public/screenshots/dashboard-overview.png) |
+| ![Dashboard Dark](./public/screenshots/dashboard-dark.jpg) | ![Dashboard Light](./public/screenshots/dashboard-light.jpg) |
 
-| Architecture Explorer Tree | Dependency Analysis & Insights |
+| Interactive Dependency Graph | Projects Overview |
 | :---: | :---: |
-| ![Architecture Explorer](./public/screenshots/architecture-explorer.png) | ![Dependency Analysis](./public/screenshots/dependency-analysis.png) |
+| ![Dependency Graph](./public/screenshots/dependency-graph.jpg) | ![Projects Overview](./public/screenshots/projects-overview.jpg) |
 
+| Mobile Responsive View |
+| :---: |
+| ![Mobile Responsive](./public/screenshots/mobile-responsive.jpg) |
 ---
 
 ## Key Highlights & Architecture Principles
