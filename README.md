@@ -21,7 +21,7 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 - [Project Structure](#project-structure)
 - [Zustand Stores & Persistence](#zustand-stores--persistence)
 - [Getting Started](#getting-started)
-- [Author](#author)
+- [Developer](#developer)
 
 ---
 
@@ -35,17 +35,18 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 
 ## Screenshots & Preview
 
-| Dashboard (Dark Mode) | Dashboard (Light Mode) |
-| :---: | :---: |
+|                   Dashboard (Dark Mode)                    |                    Dashboard (Light Mode)                    |
+| :--------------------------------------------------------: | :----------------------------------------------------------: |
 | ![Dashboard Dark](./public/screenshots/dashboard-dark.jpg) | ![Dashboard Light](./public/screenshots/dashboard-light.jpg) |
 
-| Interactive Dependency Graph | Projects Overview |
-| :---: | :---: |
+|                  Interactive Dependency Graph                  |                        Projects Overview                         |
+| :------------------------------------------------------------: | :--------------------------------------------------------------: |
 | ![Dependency Graph](./public/screenshots/dependency-graph.jpg) | ![Projects Overview](./public/screenshots/projects-overview.jpg) |
 
-| Mobile Responsive View |
-| :---: |
+|                      Mobile Responsive View                      |
+| :--------------------------------------------------------------: |
 | ![Mobile Responsive](./public/screenshots/mobile-responsive.jpg) |
+
 ---
 
 ## Key Highlights & Architecture Principles
@@ -59,47 +60,53 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 
 ## Tech Stack
 
-| Category | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Framework** | Next.js (App Router) | Route structure, protected route guards, layout composition |
-| **Language** | TypeScript (Strict Mode) | Type-safe graph models, AST-like structures, and store contracts |
-| **Graph Visualization** | React Flow (`@xyflow/react`) | Interactive dependency nodes, directional edges, MiniMap, pan/zoom |
-| **Styling** | Tailwind CSS | Dark-first navy design tokens, light/dark themes, responsive layout |
-| **Global State** | Zustand (`persist`) | Domain stores and `localStorage` synchronization |
-| **Forms & Validation** | React Hook Form + Zod | Form state, client-side validation, error messaging |
-| **Icons & Motion** | Lucide React + Framer Motion | Node/file iconography, smooth transitions, panel micro-interactions |
-| **Feedback** | Sonner | Toast notifications for project CRUD, graph resets, and auth events |
+| Category                | Technology                   | Purpose                                                             |
+| :---------------------- | :--------------------------- | :------------------------------------------------------------------ |
+| **Framework**           | Next.js (App Router)         | Route structure, protected route guards, layout composition         |
+| **Language**            | TypeScript (Strict Mode)     | Type-safe graph models, AST-like structures, and store contracts    |
+| **Graph Visualization** | React Flow (`@xyflow/react`) | Interactive dependency nodes, directional edges, MiniMap, pan/zoom  |
+| **Styling**             | Tailwind CSS                 | Dark-first navy design tokens, light/dark themes, responsive layout |
+| **Global State**        | Zustand (`persist`)          | Domain stores and `localStorage` synchronization                    |
+| **Forms & Validation**  | React Hook Form + Zod        | Form state, client-side validation, error messaging                 |
+| **Icons & Motion**      | Lucide React + Framer Motion | Node/file iconography, smooth transitions, panel micro-interactions |
+| **Feedback**            | Sonner                       | Toast notifications for project CRUD, graph resets, and auth events |
 
 ---
 
 ## Features Overview
 
 ### 1. Simulated Authentication & Route Protection
+
 - **Auth Views:** Login, Register, and simulated Forgot Password flow with show/hide password toggles and **Remember Me** support.
 - **Demo Account:** One-click demo login seeded with complete sample projects and dependency graphs.
 - **Client Guards:** Unauthenticated users visiting workspace routes are redirected to Login; authenticated users visiting auth routes are redirected to the main dashboard.
 - > **Security Note:** Authentication is strictly a **frontend simulation** stored in `localStorage` for portfolio demonstration—never use client-side credential storage for real production security.
 
 ### 2. Developer Workspace Shell & Overview Dashboard
+
 - **Shell:** Collapsible sidebar, mobile navigation drawer, top bar with active project selector, global search, breadcrumb navigation, notifications, theme toggle (Dark / Light), and user profile dropdown.
 - **Architecture Health Metrics:** Total Files, Total Dependencies, Total Modules, Circular Dependencies, Unused Dependencies, Most Connected Modules, and overall Project Health Score.
 - **Visual Summaries:** Dependency Overview chart, Module Distribution breakdown, Recent Projects, Recent Analysis Activity, and Health Indicators.
 
 ### 3. Interactive Dependency Graph (`@xyflow/react`)
+
 - **Typed Visual Nodes:** Distinct styling, color coding, and icons for **Components**, **Pages**, **Hooks**, **Utilities**, **Services**, **Types**, and **Modules**.
 - **Graph Controls:** Zoom In/Out, Fit View, Pan, Drag & Reposition nodes, interactive MiniMap, and layout toggling.
 - **Inspection & Filtering:** Click any node to highlight its direct edges and connected dependencies, open an interactive Node Details panel, search nodes by name, and filter by file type or dependency type.
 
 ### 4. Architecture Explorer
+
 - **Hierarchical File Tree:** Expand and collapse nested folders with file-type badges and instant file/folder search.
 - **Contextual Metadata:** Select any file to inspect metadata, direct imports/dependencies, dependent files (reverse dependencies), and jump directly between related modules.
 
 ### 5. Dependency Analysis & Code Insights
+
 - **Structural Analysis:** Direct vs. indirect dependency tracing, dependency depth analysis, and module coupling indicators.
 - **Issue Detection:** Automated detection of **circular dependencies** and **unused dependencies** across the active project graph.
 - **Code Insights:** Interactive visual indicators for file statistics, dependency complexity, circular dependency warnings, and actionable refactoring suggestions.
 
 ### 6. Multi-Project Management
+
 - **Full Project CRUD:** Create, edit, delete, duplicate, search, and filter software projects.
 - **Isolated Project Workspaces:** Switching projects dynamically loads each project's dedicated dependency graph, file tree, and analysis metrics.
 
@@ -124,14 +131,14 @@ Crafted around a dark-first navy developer aesthetic (`#080D1A` canvas, `#0D1424
 
 ## Zustand Stores & Persistence
 
-| Store | Responsibilities | Persisted in `localStorage` |
-| :--- | :--- | :--- |
-| **Authentication Store** | Session state, user profile, login/register/logout/demo access | Yes (Session & User Profile) |
-| **Project Store** | Project list, active project selection, create/edit/delete/duplicate CRUD | Yes |
-| **Graph Store** | React Flow nodes/edges, custom node positions, active layout, node/edge filters | Yes (Layout & Node Positions) |
-| **Architecture Store** | Folder/file tree expansion state, selected file, search query | Optional / Derived per project |
-| **Analysis Store** | Computed dependency depth, circular chains, unused modules, health score | Derived per active project |
-| **UI Preferences Store** | Theme (`dark` / `light`), sidebar collapsed state, inspector panel preferences | Yes |
+| Store                    | Responsibilities                                                                | Persisted in `localStorage`    |
+| :----------------------- | :------------------------------------------------------------------------------ | :----------------------------- |
+| **Authentication Store** | Session state, user profile, login/register/logout/demo access                  | Yes (Session & User Profile)   |
+| **Project Store**        | Project list, active project selection, create/edit/delete/duplicate CRUD       | Yes                            |
+| **Graph Store**          | React Flow nodes/edges, custom node positions, active layout, node/edge filters | Yes (Layout & Node Positions)  |
+| **Architecture Store**   | Folder/file tree expansion state, selected file, search query                   | Optional / Derived per project |
+| **Analysis Store**       | Computed dependency depth, circular chains, unused modules, health score        | Derived per active project     |
+| **UI Preferences Store** | Theme (`dark` / `light`), sidebar collapsed state, inspector panel preferences  | Yes                            |
 
 New users are automatically initialized with complete, realistic demo projects so every graph, explorer tree, and analysis view works out of the box and persists across browser refreshes.
 
@@ -140,6 +147,7 @@ New users are automatically initialized with complete, realistic demo projects s
 ## Getting Started
 
 ### Prerequisites
+
 - **Node.js** (v18.18+ or v20+ recommended)
 - **npm**, **pnpm**, or **yarn**
 
